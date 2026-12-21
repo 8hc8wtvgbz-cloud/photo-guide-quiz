@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>写真撮影の指南書メーカー｜撮りたいもの診断</title>
+  <meta name="description" content="5つの質問から「撮りたいもの」を分析し、あなたに必要な機材・被写体のお題・撮影のコツを指南書として作成します。" />
+
+  <!-- OGP / SNSカード表示用（公開URL・画像URLに書き換えてください） -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="写真撮影の指南書メーカー" />
+  <meta property="og:title" content="写真撮影の指南書メーカー｜撮りたいもの診断" />
+  <meta property="og:description" content="5つの質問に答えるだけで、あなたに合った撮影タイプ・機材・まず撮るものリストが分かります。" />
+  <meta property="og:url" content="https://example.com/" />
+  <meta property="og:image" content="https://example.com/ogp.png" />
+
+  <!-- X（Twitter）カード用 -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="写真撮影の指南書メーカー｜撮りたいもの診断" />
+  <meta name="twitter:description" content="5つの質問に答えるだけで、あなたに合った撮影タイプ・機材・まず撮るものリストが分かります。" />
+  <meta name="twitter:image" content="https://example.com/ogp.png" />
+
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #5f6672;
+      --accent: #2b4c7e;
+      --accent-soft: #e9eff7;
+      --border: #e2dfd7;
+      --x-black: #111111;
+      --line-green: #06c755;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    header h1 {
+      font-size: 1.55rem;
+      margin: 0 0 8px;
+      letter-spacing: 0.02em;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+    .q-title {
+      font-weight: 700;
+      margin: 0 0 12px;
+      font-size: 1.02rem;
+    }
+    .options {
+      display: grid;
+      gap: 8px;
+    }
+    label.opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    label.opt:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    input[type="radio"] {
+      accent-color: var(--accent);
+      transform: scale(1.1);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      text-decoration: none;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-sub {
+      background: #fff;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      margin-top: 10px;
+    }
+    .share-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 520px) {
+      .share-row { grid-template-columns: 1fr; }
+    }
+    .btn-x {
+      background: var(--x-black);
+      color: #fff;
+      margin-top: 0;
+    }
+    .btn-line {
+      background: var(--line-green);
+      color: #fff;
+      margin-top: 0;
+    }
+    .result { display: none; }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .result h2 {
+      margin: 4px 0 8px;
+      font-size: 1.4rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 14px 0;
+    }
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .box {
+      background: #faf9f6;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .box h3 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+    .box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.92rem;
+    }
+    .error {
+      color: #b42318;
+      font-size: 0.9rem;
+      margin-top: 8px;
+      display: none;
+    }
+    .copied {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--accent);
+      margin-top: 6px;
+      min-height: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>写真撮影の指南書メーカー</h1>
+      <p>5つの質問から「撮りたいもの」を分析し、機材と撮影メニューを提案します。</p>
+    </header>
+
+    <form id="quizForm">
+      <div id="questions"></div>
+      <div class="card">
+        <p class="q-title">現在のカメラ環境（任意）</p>
+        <div class="options">
+          <label class="opt"><input type="radio" name="env" value="スマホ中心" checked> スマホ中心</label>
+          <label class="opt"><input type="radio" name="env" value="コンデジ・ミラーレス・一眼"> コンデジ・ミラーレス・一眼</label>
+          <label class="opt"><input type="radio" name="env" value="これから購入予定"> これから購入予定</label>
+        </div>
+      </div>
+      <p class="error" id="errorMsg">すべての質問（Q1〜Q5）に回答してください。</p>
+      <button type="submit" class="btn">指南書をつくる</button>
+    </form>
+
+    <section class="result" id="resultSection">
+      <div class="card">
+        <span class="badge">診断結果</span>
+        <h2 id="resTitle"></h2>
+        <p id="resDesc"></p>
+
+        <div class="grid-2">
+          <div class="box">
+            <h3>おすすめの機材</h3>
+            <ul id="resGear"></ul>
+          </div>
+          <div class="box">
+            <h3>まず撮るもの（お題）</h3>
+            <ul id="resSubjects"></ul>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>設定の出発点・コツ</h3>
+          <ul id="resTips"></ul>
+        </div>
+
+        <button type="button" class="btn" id="copyBtn">指南書をテキストでコピー</button>
+
+        <div class="share-row">
+          <a id="shareX" class="btn btn-x" target="_blank" rel="noopener noreferrer">X（Twitter）でシェア</a>
+          <a id="shareLine" class="btn btn-line" target="_blank" rel="noopener noreferrer">LINEでシェア</a>
+        </div>
+
+        <button type="button" class="btn btn-sub" id="retryBtn">もう一度診断する</button>
+        <div class="copied" id="copiedMsg"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        id: "q1",
+        title: "Q1. 心が一番動く瞬間は？",
+        options: [
+          { label: "光と影のドラマ、街の空気感", type: "snap" },
+          { label: "人の表情や、そこに流れる物語", type: "portrait" },
+          { label: "広大な空・自然・建築のスケール", type: "landscape" },
+          { label: "動きや決定的瞬間", type: "action" },
+          { label: "料理・器・小物の静かな質感", type: "table" }
+        ]
+      },
+      {
+        id: "q2",
+        title: "Q2. よく向かう場所は？",
+        options: [
+          { label: "街角・路地・駅周辺", type: "snap" },
+          { label: "カフェ・室内・公園（人と一緒）", type: "portrait" },
+          { label: "山・海・展望台・旅先の建築", type: "landscape" },
+          { label: "イベント・スポーツ・ペットや子どもと一緒の場所", type: "action" },
+          { label: "自宅のテーブル・雑貨屋・カフェの席", type: "table" }
+        ]
+      },
+      {
+        id: "q3",
+        title: "Q3. 撮りたい対象の動きは？",
+        options: [
+          { label: "ほぼ止まっているが、光や通行人が変わる", type: "snap" },
+          { label: "ゆっくり動く・会話しながら撮る", type: "portrait" },
+          { label: "静止している（雲や水面の流れは少し動く）", type: "landscape" },
+          { label: "予測不能に速く動く", type: "action" },
+          { label: "完全に静止している", type: "table" }
+        ]
+      },
+      {
+        id: "q4",
+        title: "Q4. 仕上がりで一番重視するのは？",
+        options: [
+          { label: "フィルム調の色味・余白", type: "snap" },
+          { label: "背景のボケ・肌の柔らかさ", type: "portrait" },
+          { label: "隅々までシャープな奥行き", type: "landscape" },
+          { label: "ブレない瞬間・臨場感", type: "action" },
+          { label: "艶・立体感・素材のテクスチャ", type: "table" }
+        ]
+      },
+      {
+        id: "q5",
+        title: "Q5. 持ち歩きスタイルは？",
+        options: [
+          { label: "とにかく軽快・ポケットや小さなバッグで", type: "snap" },
+          { label: "カメラ1台＋お気に入りレンズ1本", type: "portrait" },
+          { label: "三脚や交換レンズも持っていける", type: "landscape" },
+          { label: "すぐ構えられるズーム機・ストラップ重視", type: "action" },
+          { label: "自宅や席でじっくりセッティングできる", type: "table" }
+        ]
+      }
+    ];
+
+    const TYPES = {
+      snap: {
+        title: "空気感スナップ型",
+        desc: "日常の何気ない光・影・色の重なりを切り取るのが得意なタイプです。重たい機材より「いつでも構えられる軽快さ」が武器になります。",
+        gear: [
+          "スマホ（1x/2x中心）または軽量ミラーレス／コンデジ",
+          "28mm〜40mm相当の標準・やや広角レンズ",
+          "リストストラップ（すぐ構えるため）"
+        ],
+        subjects: [
+          "雨上がりのアスファルトの反射",
+          "夕方、斜めに伸びる電柱や人の影",
+          "逆光の自販機・街灯・窓ガラス"
+        ],
+        tips: [
+          "露出補正を少しマイナス（-0.3〜-0.7）にして影を引き締める",
+          "主役を真ん中に置かず、余白を多めに取る",
+          "同じ場所を朝と夕方で撮り比べる"
+        ]
+      },
+      portrait: {
+        title: "ポートレート・物語型",
+        desc: "人の表情や仕草、その場の温度感を残すのが向いています。背景を整理して「主役がすっと浮かび上がる光」を探すのが鍵です。",
+        gear: [
+          "標準〜中望遠の明るい単焦点（50mm〜85mm相当）",
+          "スマホならポートレートモードや2x〜3xを活用",
+          "折りたたみレフ板（室内・逆光の補助用）"
+        ],
+        subjects: [
+          "窓辺の自然光で撮る横顔",
+          "カップを持つ手元や歩く後ろ姿",
+          "背景に丸ボケを入れた笑顔"
+        ],
+        tips: [
+          "ピントは必ず「手前側の瞳」に合わせる",
+          "順光より斜光・逆光で髪の輪郭に光を通す",
+          "カメラ目線だけでなく、話す途中の自然な瞬間を狙う"
+        ]
+      },
+      landscape: {
+        title: "風景・スケール型",
+        desc: "空や海、建築の広がりと奥行きを丁寧に構築するタイプです。光が劇的に変わる時間帯（マジックアワー）を押さえると一気に化けます。",
+        gear: [
+          "広角〜標準ズーム（16mm〜50mm相当）",
+          "軽量で安定する三脚",
+          "PLフィルター（空や水面の反射コントロール）"
+        ],
+        subjects: [
+          "日の出・日没前後の稜線や海面",
+          "左右対称の建築・橋・鳥居",
+          "手前に岩や花を置いた奥行き構図"
+        ],
+        tips: [
+          "水平線を傾けない（グリッド表示を常にON）",
+          "絞りF8〜F11前後で手前から奥までくっきり描写",
+          "「手前・中景・遠景」の3層を意識する"
+        ]
+      },
+      action: {
+        title: "動体・ドキュメンタリ型",
+        desc: "一瞬のエネルギーや笑顔、決定的なタイミングを逃さず捉えるタイプです。迷わずシャッターを切れる設定づくりが最優先です。",
+        gear: [
+          "AFが速いミラーレス／一眼＋標準〜望遠ズーム",
+          "スマホなら連写（バースト）と追尾フォーカスを活用",
+          "書き込み速度の速いSDカード"
+        ],
+        subjects: [
+          "走り出す瞬間・ジャンプの頂点",
+          "こちらに振り向いた直後",
+          "群衆や背景の中で主役だけが際立つ瞬間"
+        ],
+        tips: [
+          "シャッタースピードは1/500秒〜1/1000秒以上を目安に",
+          "連写を恐れず、動きの「前後1秒」までまとめて撮る",
+          "目線を被写体の高さまで下げると迫力が出る"
+        ]
+      },
+      table: {
+        title: "テーブル・クラフト型",
+        desc: "料理や器、ガジェットなど、モノの魅力や質感をじっくり引き出すタイプです。光の方向とアングルを固定して試すと急成長します。",
+        gear: [
+          "50mm〜90mm相当のレンズ（マクロ対応だと尚良し）",
+          "白い紙やボード（影をやわらげる簡易レフ板）",
+          "ミニ三脚（俯瞰や比較撮影が安定）"
+        ],
+        subjects: [
+          "湯気・ソースの艶・グラスの氷",
+          "木目や陶器など素材のテクスチャ",
+          "同じ料理を「真上・45度・真横」で撮り比べ"
+        ],
+        tips: [
+          "室内灯を消し、窓からの自然光（サイド光〜半逆光）で撮る",
+          "画面に不要な物が入らないよう引き算で整理する",
+          "被写体の真正面ではなく少し離れてズームすると歪みが減る"
+        ]
+      }
+    };
+
+    const qContainer = document.getElementById("questions");
+    QUESTIONS.forEach((q) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<p class="q-title">${q.title}</p><div class="options">` +
+        q.options.map((opt) =>
+          `<label class="opt"><input type="radio" name="${q.id}" value="${opt.type}"> ${opt.label}</label>`
+        ).join("") +
+        `</div>`;
+      qContainer.appendChild(card);
+    });
+
+    let lastSummaryText = "";
+
+    document.getElementById("quizForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const scores = { snap: 0, portrait: 0, landscape: 0, action: 0, table: 0 };
+
+      for (const q of QUESTIONS) {
+        const val = formData.get(q.id);
+        if (!val) {
+          document.getElementById("errorMsg").style.display = "block";
+          return;
+        }
+        scores[val] += 1;
+      }
+      document.getElementById("errorMsg").style.display = "none";
+
+      const winnerKey = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+      const env = formData.get("env") || "未選択";
+      const data = TYPES[winnerKey];
+
+      document.getElementById("resTitle").textContent = data.title;
+      document.getElementById("resDesc").textContent = `${data.desc}（現在の環境：${env}）`;
+
+      const fillList = (id, items) => {
+        const el = document.getElementById(id);
+        el.innerHTML = items.map((t) => `<li>${t}</li>`).join(""); }; fillList("resGear", data.gear); fillList("resSubjects", data.subjects); fillList("resTips", data.tips);  lastSummaryText = `【写真撮影の指南書】${data.title}\n` +
+        `環境：${env}\n\n` + `${data.desc}\n\n` +
+        `■ おすすめ機材\n- ${data.gear.join("\n- ")}\n\n` + `■ まず撮るもの\n- ${data.subjects.join("\n- ")}\n\n` +
+        `■ 設定の出発点・コツ\n- ${data.tips.join("\n- ")}`;  // SNSシェア用URLを生成（公開ページのURLを自動で取得） const pageUrl = window.location.href; const shareText = `写真撮影の指南書メーカーで診断した結果、私は【${data.title}】でした！ #写真撮影の指南書メーカー`;
+      document.getElementById("shareX").href =
+        `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(pageUrl)}`;
+      document.getElementById("shareLine").href =
+        `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(shareText)}`;
+
+      document.getElementById("quizForm").style.display = "none";
+      document.getElementById("resultSection").style.display = "block";
+      document.getElementById("copiedMsg").textContent = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(lastSummaryText);
+        document.getElementById("copiedMsg").textContent = "コピーしました！メモやSNSに貼り付けて使えます。";
+      } catch {
+        document.getElementById("copiedMsg").textContent = "コピーに失敗しました。手動で選択してコピーしてください。";
+      }
+    });
+
+    document.getElementById("retryBtn").addEventListener("click", () => {
+      document.getElementById("quizForm").style.display = "block";
+      document.getElementById("resultSection").style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
